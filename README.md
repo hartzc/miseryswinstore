@@ -2,6 +2,16 @@
 
 Site oficial e loja de merch do MiserySwin, artista do underground brasileiro. O projeto é fullstack: uma página com a estética do artista, um carrinho, checkout com Stripe e um painel para o artista gerenciar produtos, estoque e pedidos.
 
+## Telas
+
+![Início: MISERY SWIN com a foto do artista](docs/screenshots/home.png)
+
+| Merch | Produto |
+|---|---|
+| ![Vitrine da merch com a camiseta e a pelúcia](docs/screenshots/merch.png) | ![Detalhe do produto com tamanhos e quantidade](docs/screenshots/produto.png) |
+
+![Página do pedido depois da compra, com status e detalhes](docs/screenshots/pedido.png)
+
 ## Stack
 
 | Camada | Tecnologia |
