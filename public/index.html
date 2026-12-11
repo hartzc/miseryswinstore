@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MiserySwin</title>
+  <meta name="description" content="MiserySwin: música, shows e merch oficial.">
+  <meta name="theme-color" content="#07080b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700;800&family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@500;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- grão de filme por cima de tudo -->
+  <svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+  <div class="cursor" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="MiserySwin, início">
+      <span class="spiral spiral--sm" data-spiral></span>
+    </a>
+    <nav class="nav__links" id="navLinks">
+      <a href="#loja">loja</a>
+      <a href="/pedido">meu pedido</a>
+    </nav>
+    <button class="nav__cart" id="cartBtn" aria-label="Abrir sacola">
+      <span class="nav__cart-label">sacola</span> <span class="nav__count" id="cartCount">0</span>
+    </button>
+  </header>
+
+  <main id="top">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero__spiral" data-spiral data-turns="9"></div>
+
+      <p class="hero__jp" aria-hidden="true">ミザリースウィン</p>
+
+      <h1 class="hero__title">
+        <span class="hero__line">MISERY</span>
+        <span class="hero__line hero__line--out">SWIN</span>
+      </h1>
+
+      <figure class="hero__photo">
+        <img src="assets/img/c35b3172e96843d2742cb29cee59f93b.avif" alt="MiserySwin de gorro de crochê com espiral, ao microfone num show">
+      </figure>
+    </section>
+
+    <!-- ============ LOJA ============ -->
+    <section class="section" id="loja">
+      <header class="section__head reveal">
+        <h2>merch</h2>
+        <span class="section__jp">グッズ</span>
+      </header>
+
+      <div class="grid" id="productGrid"></div>
+    </section>
+  </main>
+
+  <!-- ============ MODAL PRODUTO ============ -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" data-close aria-label="Fechar">✕</button>
+      <div class="modal__media" id="modalMedia"></div>
+      <div class="modal__info">
+        <span class="modal__tag" id="modalTag"></span>
+        <h3 id="modalTitle"></h3>
+        <p class="modal__price" id="modalPrice"></p>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="sizes" id="modalSizes"></div>
+        <div class="qty">
+          <button id="qtyMinus" aria-label="Diminuir quantidade">−</button>
+          <span id="qtyVal">1</span>
+          <button id="qtyPlus" aria-label="Aumentar quantidade">+</button>
+        </div>
+        <button class="btn btn--primary" id="modalAdd">colocar na sacola</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ CARRINHO ============ -->
+  <aside class="cart" id="cart" aria-hidden="true" aria-label="Sacola">
+    <div class="cart__backdrop" data-cart-close></div>
+    <div class="cart__panel">
+      <header class="cart__head">
+        <h3>sacola</h3>
+        <button data-cart-close aria-label="Fechar sacola">✕</button>
+      </header>
+      <ul class="cart__items" id="cartItems"></ul>
+      <footer class="cart__foot">
+        <div class="cart__total"><span>subtotal</span><strong id="cartTotal">R$ 0,00</strong></div>
+        <p class="cart__note">frete calculado no checkout</p>
+        <button class="btn btn--primary btn--full" id="checkoutBtn">finalizar compra</button>
+      </footer>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

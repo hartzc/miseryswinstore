@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String    @id @default(cuid())
+  slug        String    @unique
+  name        String
+  description String
+  priceCents  Int
+  imageUrl    String?
+  tag         String?
+  active      Boolean   @default(true)
+  sortOrder   Int       @default(0)
+  variants    Variant[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+/// Cada tamanho de um produto é uma variante com estoque próprio.
+/// Produtos sem tamanho têm uma única variante com size = null.
+model Variant {
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  size       String?
+  stock      Int         @default(0)
+  sortOrder  Int         @default(0)
+  orderItems OrderItem[]
+
+  @@unique([productId, size])
+}
+
+/// status: PENDING | PAID | SHIPPED | DELIVERED | CANCELED
+model Order {
+  /// uuid v4 (aleatório de verdade): o id do pedido aparece em URLs públicas
+  id              String      @id @default(uuid())
+  status          String      @default("PENDING")
+  email           String?
+  customerName    String?
+  shippingAddress String?     /// JSON com o endereço vindo do Stripe
+  totalCents      Int
+  stripeSessionId String?     @unique
+  stripePaymentId String?
+  /// código secreto e aleatório do link /pedido?c=... enviado por e-mail ao cliente
+  accessCode      String?     @unique
+  /// quando o e-mail de confirmação foi enviado (evita mandar duas vezes)
+  confirmationSentAt DateTime?
+  /// último reenvio do link pedido pelo cliente ("perdi meu link"), para limitar a frequência
+  linkSentAt      DateTime?
+  items           OrderItem[]
+  paidAt          DateTime?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
+
+  @@index([status])
+}
+
+/// Guarda uma "foto" do produto no momento da compra (nome, tamanho, preço).
+model OrderItem {
+  id             String   @id @default(cuid())
+  orderId        String
+  order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  variantId      String?
+  variant        Variant? @relation(fields: [variantId], references: [id], onDelete: SetNull)
+  productName    String
+  size           String?
+  unitPriceCents Int
+  quantity       Int
+}
+
+model AdminUser {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  /// incrementado no logout e na troca de senha: invalida todas as sessões abertas
+  sessionVersion Int    @default(0)
+  createdAt    DateTime @default(now())
+}

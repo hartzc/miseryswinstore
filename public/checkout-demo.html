@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>Pagamento · MiserySwin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/checkout-demo.css">
+</head>
+<body>
+  <div class="demo-banner">modo demonstração · pagamento simulado, nada é cobrado</div>
+
+  <main class="wrap">
+    <a href="/" class="back" id="backLink">← voltar pra loja</a>
+
+    <div class="grid" id="content" hidden>
+      <section class="summary">
+        <h1>seu pedido</h1>
+        <ul class="items" id="items"></ul>
+        <div class="total"><span>total</span><strong id="total"></strong></div>
+        <p class="note">frete grátis na demonstração</p>
+      </section>
+
+      <form class="pay" id="payForm" novalidate>
+        <h2>entrega</h2>
+        <label>nome completo<input name="name" autocomplete="name" required></label>
+        <label>e-mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>endereço<input name="line1" autocomplete="address-line1" required></label>
+        <label>complemento<input name="line2" autocomplete="address-line2"></label>
+        <div class="row">
+          <label>cidade<input name="city" autocomplete="address-level2" required></label>
+          <label>UF<input name="state" maxlength="2" autocomplete="address-level1" required></label>
+          <label>CEP<input name="postal_code" inputmode="numeric" maxlength="9" autocomplete="postal-code" required></label>
+        </div>
+
+        <h2>pagamento</h2>
+        <div class="card-fake">
+          <span>cartão de teste</span>
+          <strong>4242 4242 4242 4242</strong>
+          <small>simulado, nenhum dado de cartão é pedido</small>
+        </div>
+
+        <p class="error" id="error" role="alert"></p>
+        <button class="btn btn--primary" type="submit" id="payBtn">pagar</button>
+        <button class="btn btn--ghost" type="button" id="cancelBtn">cancelar compra</button>
+      </form>
+    </div>
+
+    <p class="state" id="state">carregando pedido…</p>
+  </main>
+
+  <script src="/js/checkout-demo.js"></script>
+</body>
+</html>

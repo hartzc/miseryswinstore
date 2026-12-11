@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <title>MiserySwin · painel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+
+  <!-- ============ LOGIN ============ -->
+  <section class="login" id="loginView" hidden>
+    <form class="login__box" id="loginForm">
+      <div class="logo" data-spiral data-turns="5"></div>
+      <h1>painel</h1>
+      <label>e-mail
+        <input type="email" name="email" autocomplete="username" required>
+      </label>
+      <label>senha
+        <input type="password" name="password" autocomplete="current-password" required>
+      </label>
+      <p class="form-error" id="loginError" role="alert"></p>
+      <button class="btn btn--primary" type="submit">entrar</button>
+    </form>
+  </section>
+
+  <!-- ============ APP ============ -->
+  <div class="app" id="appView" hidden>
+    <header class="top">
+      <a href="/" class="top__logo" title="Ver site"><span class="logo" data-spiral data-turns="5"></span></a>
+      <nav class="tabs" role="tablist">
+        <button class="tab is-active" data-tab="orders" role="tab">pedidos</button>
+        <button class="tab" data-tab="products" role="tab">produtos</button>
+      </nav>
+      <span class="top__user" id="userEmail"></span>
+      <button class="btn btn--ghost btn--sm" id="logoutBtn">sair</button>
+    </header>
+
+    <main class="main">
+      <section class="stats" id="stats"></section>
+
+      <!-- pedidos -->
+      <section class="panel" id="ordersPanel">
+        <div class="panel__head">
+          <h2>pedidos</h2>
+          <select id="statusFilter" aria-label="Filtrar por status">
+            <option value="">todos</option>
+            <option value="PENDING">aguardando pagamento</option>
+            <option value="PAID">pagos</option>
+            <option value="SHIPPED">enviados</option>
+            <option value="DELIVERED">entregues</option>
+            <option value="CANCELED">cancelados</option>
+          </select>
+        </div>
+        <div class="orders" id="ordersList"></div>
+      </section>
+
+      <!-- produtos -->
+      <section class="panel" id="productsPanel" hidden>
+        <div class="panel__head">
+          <h2>produtos</h2>
+          <button class="btn btn--primary btn--sm" id="newProductBtn">+ novo produto</button>
+        </div>
+        <div class="products" id="productsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ============ FORM DE PRODUTO ============ -->
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-drawer-close></div>
+    <form class="drawer__panel" id="productForm" novalidate>
+      <header class="drawer__head">
+        <h3 id="drawerTitle">novo produto</h3>
+        <button type="button" data-drawer-close aria-label="Fechar">✕</button>
+      </header>
+
+      <div class="drawer__body">
+        <div class="img-field">
+          <div class="img-field__preview" id="imgPreview"><span>sem imagem</span></div>
+          <div class="img-field__actions">
+            <label class="btn btn--ghost btn--sm">
+              enviar imagem
+              <input type="file" id="imgInput" accept="image/jpeg,image/png,image/webp,image/avif,image/gif" hidden>
+            </label>
+            <button type="button" class="btn btn--ghost btn--sm" id="imgRemove">remover</button>
+            <small>JPG, PNG, WEBP, AVIF ou GIF até 5 MB</small>
+          </div>
+        </div>
+
+        <label>nome
+          <input name="name" required maxlength="120">
+        </label>
+        <div class="row">
+          <label>preço (R$)
+            <input name="price" inputmode="decimal" placeholder="60,00" required>
+          </label>
+          <label>etiqueta
+            <input name="tag" maxlength="30" placeholder="drop novo">
+          </label>
+        </div>
+        <label>descrição
+          <textarea name="description" rows="4" maxlength="2000"></textarea>
+        </label>
+        <div class="row">
+          <label>slug (url)
+            <input name="slug" maxlength="120" placeholder="gerado pelo nome">
+          </label>
+          <label>ordem
+            <input name="sortOrder" type="number" value="0">
+          </label>
+        </div>
+        <label class="check">
+          <input type="checkbox" name="active" checked> visível na loja
+        </label>
+
+        <fieldset class="variants">
+          <legend>tamanhos e estoque</legend>
+          <p class="hint">Deixe o tamanho vazio para produto de tamanho único.</p>
+          <div id="variantsList"></div>
+          <button type="button" class="btn btn--ghost btn--sm" id="addVariantBtn">+ tamanho</button>
+        </fieldset>
+
+        <p class="form-error" id="productError" role="alert"></p>
+      </div>
+
+      <footer class="drawer__foot">
+        <button type="button" class="btn btn--danger btn--sm" id="deleteProductBtn">excluir</button>
+        <button type="submit" class="btn btn--primary" id="saveProductBtn">salvar</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

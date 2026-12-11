@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex">
+  <meta name="referrer" content="no-referrer">
+  <title>Seu pedido · MiserySwin</title>
+  <meta name="theme-color" content="#07080b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=JetBrains+Mono:wght@400;600&family=Zen+Kaku+Gothic+New:wght@900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/pedido.css">
+</head>
+<body>
+  <svg class="grain" aria-hidden="true"><filter id="noise"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/></filter><rect width="100%" height="100%" filter="url(#noise)"/></svg>
+
+  <header class="nav">
+    <a href="/" class="nav__logo" aria-label="Voltar para a loja"><span data-spiral data-turns="5"></span></a>
+    <a href="/#loja" class="nav__back">← voltar pra loja</a>
+  </header>
+
+  <main class="page">
+    <div class="bg-spiral" data-spiral data-turns="9" aria-hidden="true"></div>
+
+    <!-- carregando / erro -->
+    <section class="state" id="state">
+      <div class="state__spiral" data-spiral data-turns="5"></div>
+      <p id="stateText">buscando seu pedido…</p>
+    </section>
+
+    <!-- perdeu o link: reenvio para o e-mail da compra -->
+    <section class="recover" id="recover" hidden>
+      <p class="hero__jp" aria-hidden="true">さがす</p>
+      <h1 class="recover__title">encontrar meu pedido</h1>
+      <p class="recover__lead" id="recoverLead">Perdeu o link? Informe o e-mail usado na compra e o número do pedido. Mandamos o link de novo para esse e-mail.</p>
+
+      <form class="card recover__form" id="recoverForm" novalidate>
+        <label class="field">
+          <span>e-mail da compra</span>
+          <input type="email" name="email" autocomplete="email" inputmode="email" maxlength="254" required placeholder="voce@exemplo.com">
+        </label>
+        <label class="field">
+          <span>número do pedido</span>
+          <input type="text" name="number" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="10" required placeholder="#3F9A1C2E">
+          <small>São 8 letras e números, no assunto do e-mail de confirmação ("Pedido #3F9A1C2E confirmado"). Apagou o e-mail? Chama a gente no Instagram que a gente reenvia.</small>
+        </label>
+        <p class="field__error" id="recoverError" role="alert"></p>
+        <button class="btn btn--primary" type="submit" id="recoverBtn">reenviar link do pedido</button>
+      </form>
+
+      <div class="card recover__done" id="recoverDone" hidden>
+        <div class="state__spiral state__spiral--still" data-spiral data-turns="5"></div>
+        <h2>confere seu e-mail ✺</h2>
+        <p>Se existir um pedido pago com esses dados, o link chega em instantes no e-mail da compra. Olha também o spam e a aba promoções.</p>
+        <p class="recover__small">Não chegou? Confira o número do pedido e tente de novo daqui a 10 minutos, ou chama a gente no Instagram.</p>
+        <a class="btn btn--ghost" href="/#loja">voltar pra loja</a>
+      </div>
+    </section>
+
+    <!-- pedido -->
+    <section class="order" id="order" hidden>
+      <div class="hero">
+        <p class="hero__jp" aria-hidden="true">ありがとう</p>
+        <span class="badge" id="badge"></span>
+        <h1 class="hero__title" id="title"></h1>
+        <p class="hero__sub" id="subtitle"></p>
+        <p class="hero__number">pedido <strong id="number"></strong></p>
+      </div>
+
+      <ol class="steps" id="steps" aria-label="Andamento do pedido">
+        <li data-step="1"><span class="steps__dot"></span><span>pedido recebido</span></li>
+        <li data-step="2"><span class="steps__dot"></span><span>pagamento confirmado</span></li>
+        <li data-step="3"><span class="steps__dot"></span><span>enviado</span></li>
+        <li data-step="4"><span class="steps__dot"></span><span>entregue</span></li>
+      </ol>
+
+      <div class="grid">
+        <div class="card">
+          <h2>o que vai chegar</h2>
+          <ul class="items" id="items"></ul>
+          <div class="total"><span>total pago</span><strong id="total"></strong></div>
+        </div>
+
+        <div class="card card--info">
+          <h2>detalhes</h2>
+          <dl class="details" id="details"></dl>
+          <p class="hint">Guarde o link desta página: é por ele que você acompanha o pedido.</p>
+          <div class="actions">
+            <button class="btn btn--ghost" id="copyLink" type="button">copiar link do pedido</button>
+            <a class="btn btn--primary" href="/#loja">continuar na loja</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/js/pedido.js"></script>
+</body>
+</html>
